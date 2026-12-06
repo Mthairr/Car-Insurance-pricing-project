@@ -1,4 +1,4 @@
-"""Tests unitaires de la préparation des features (api/features.py)."""
+"""Unit tests for feature preparation (api/features.py)."""
 import sys
 from pathlib import Path
 
@@ -50,6 +50,6 @@ def test_preparer_montant_anciennete_nulle():
 
 
 def test_preparer_frequence_champ_absent_devient_none():
-    """Un champ non fourni (ex: contrat partiel) ne doit pas faire planter la construction de la ligne."""
+    """A missing field (e.g., a partial contract) must not cause the line construction process to fail."""
     X = preparer_frequence({"bonus": 0.5})
     assert X.loc[0, "type_contrat"] is None

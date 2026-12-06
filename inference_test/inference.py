@@ -1,8 +1,8 @@
 """
-Inférence : probabilité de sinistre sur test.csv avec proba_model.pkl
-Lancement :
-  - Depuis la racine : python inference_test/inference.py
-  - Depuis inference_test : python inference.py
+Inference: probability of a claim on test.csv using proba_model.pkl
+Execution:
+- From the root directory: python inference_test/inference.py
+- From the inference_test directory: python inference.py
 """
 import pickle
 import sys
@@ -10,11 +10,11 @@ from pathlib import Path
 
 import pandas as pd
 
-# Résolution des dossiers pour compatibilité quel que soit le dossier de lancement
+# Resolving file compatibility issues, regardless of the launch file used
 BASE_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BASE_DIR.parent
 
-# Requis pour recharger le pipeline contenant construire_preprocesseur
+# Required to reload the pipeline containing build_preprocessor
 if str(BASE_DIR) not in sys.path:
     sys.path.insert(0, str(BASE_DIR))
 
@@ -31,12 +31,12 @@ def charger_modele(chemin):
 
 
 def main():
-    # 1. Chargement
+    # 1. Loading the model
     modele = charger_modele(MODELE_PATH)
     test = pd.read_csv(TEST_PATH, sep=",")
     print("Test chargé :", test.shape)
 
-    # 2. Vérification des colonnes attendues par le modèle
+    # 2. Verification of the columns expected by the model
     colonnes_attendues = list(modele.feature_names_in_)
     manquantes = set(colonnes_attendues) - set(test.columns)
     if manquantes:
@@ -44,7 +44,7 @@ def main():
 
     X_test = test[colonnes_attendues]
 
-    # 3. Prédiction
+    # 3. Prediction
     proba = modele.predict_proba(X_test)
 
     resultat = pd.DataFrame({
@@ -53,7 +53,7 @@ def main():
         "proba": proba[:, 1],
     })
 
-    # 4. Sauvegarde
+    # 4. Save
     resultat.to_csv(SORTIE_PATH, index=False)
     print(resultat.head())
     print(resultat["proba"].describe().round(4))

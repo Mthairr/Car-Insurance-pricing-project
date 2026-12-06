@@ -20,14 +20,14 @@ API_URL = "https://car-insurance-pricing-project.onrender.com"
 CHAMPS_IGNORES_PAR_LES_MODELES = {
     "id_client": "DEMO", "id_vehicule": "DEMO", "id_contrat": "DEMO",
     "duree_contrat": 12, "anciennete_info": 1,
-    "freq_paiement": "Annual", "paiement": "No", "utilisation": "Private",
+    "freq_paiement": "Yearly", "paiement": "No", "utilisation": "WorkPrivate",
     "code_postal": "00000", "sex_conducteur1": "M", "sex_conducteur2": None,
     "essence_vehicule": "Gasoline", "marque_vehicule": "INCONNU",
     "modele_vehicule": "INCONNU", "type_vehicule": "Tourism",
 }
 
-st.set_page_config(page_title="Simulateur de prime auto", page_icon="🚗", layout="centered")
-st.title("🚗 Simulateur de prime d'assurance auto")
+st.set_page_config(page_title="Simulateur de prime auto", layout="centered")
+st.title("Simulateur de prime d'assurance auto")
 st.caption(
     "Appelle l'API déployée "
     f"([{API_URL}]({API_URL}/docs)) — fréquence × sévérité = prime pure. "

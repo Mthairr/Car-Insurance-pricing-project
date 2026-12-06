@@ -1,4 +1,5 @@
-"""Tests de bout en bout de l'API, via le contrat d'API du TD d'industrialisation."""
+"""End-to-end API testing, using the API contract from the industrialization lesson pdf."""
+import json
 import sys
 from pathlib import Path
 
@@ -66,7 +67,7 @@ def test_predict_valide_et_coherent(client):
 
 
 def test_predict_deterministe(client):
-    """Une même entrée doit toujours renvoyer la même prédiction."""
+    """The same input must always yield the same prediction."""
     r1 = client.post("/predict", json=CONTRAT_VALIDE).json()
     r2 = client.post("/predict", json=CONTRAT_VALIDE).json()
     assert r1 == r2
@@ -99,3 +100,39 @@ def test_corps_vide_renvoie_4xx(client):
 def test_documentation_openapi_accessible(client):
     assert client.get("/openapi.json").status_code == 200
     assert client.get("/docs").status_code == 200
+    
+
+def test_predict_deterministe_sur_30_appels(client):
+    reponses = {client.post("/predict", json=CONTRAT_VALIDE).text for _ in range(30)}
+    assert len(reponses) == 1
+
+
+@pytest.mark.parametrize(
+    "champ, valeur",
+    [
+        ("bonus", 1e308),
+        ("bonus", -1),
+        ("age_conducteur1", "29"),
+        ("age_conducteur1", 29.5),
+        ("type_contrat", "Gold"),
+        ("conducteur2", "Maybe"),
+        ("code_postal", 36233),
+        ("anciennete_vehicule", "10"),
+    ],
+)
+def test_valeur_invalide_renvoie_422(client, champ, valeur):
+    r = client.post("/predict", json={**CONTRAT_VALIDE, champ: valeur})
+    assert r.status_code == 422
+
+
+@pytest.mark.parametrize("valeur", [b"NaN", b"Infinity", b"-Infinity"])
+def test_valeur_non_finie_renvoie_422(client, valeur):
+    corps = json.dumps(CONTRAT_VALIDE).replace('"bonus": 0.5', '"bonus": ' + valeur.decode())
+    r = client.post("/predict", content=corps, headers={"Content-Type": "application/json"})
+    assert r.status_code == 422
+
+
+@pytest.mark.parametrize("route", ["/predict_frequency", "/predict_amount", "/predict"])
+def test_corps_non_json_renvoie_422(client, route):
+    r = client.post(route, content=b"pas du json", headers={"Content-Type": "application/json"})
+    assert r.status_code == 422

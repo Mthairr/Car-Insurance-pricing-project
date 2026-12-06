@@ -6,7 +6,7 @@ from sklearn.impute import SimpleImputer
 
 
 def manquants_structurels(X):
-    """Sans second conducteur : âge et permis à 0, pas une médiane."""
+    """Without an additional driver: age and license duration are both 0 — not a median value."""
     X = X.copy()
     if "age_conducteur2" in X.columns:
         sans_c2 = X["conducteur2"] == "No"

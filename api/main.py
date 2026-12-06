@@ -1,24 +1,26 @@
-"""API de tarification assurance auto.
+"""Car insurance pricing API.
 
-Lancement local :
+Local launch :
   uvicorn api.main:app --reload --app-dir .
-ou, depuis le dossier api/ :
+or from the api/ directory :
   uvicorn main:app --reload
-Documentation : /docs (Swagger UI) et /openapi.json
+Documentation : /docs (Swagger UI) and /openapi.json
 """
 import pickle
 import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 BASE_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BASE_DIR.parent
 MODELS_DIR = PROJECT_ROOT / "models"
 
-# inference_test/ doit être sur sys.path : proba_model.pkl référence le module
-# "preparation" (manquants_structurels, construire_preprocesseur) qu'il contient.
+# inference_test/ must be on sys.path: proba_model.pkl references the "preparation" module 
+#(containing `manquants_structurels` and `construire_preprocesseur`) located within it.
 for chemin in (PROJECT_ROOT / "inference_test", BASE_DIR):
     if str(chemin) not in sys.path:
         sys.path.insert(0, str(chemin))
@@ -39,6 +41,7 @@ modeles = {}
 async def lifespan(app: FastAPI):
     with open(MODELS_DIR / "proba_model.pkl", "rb") as f:
         modeles["frequence"] = pickle.load(f)
+    modeles["frequence"].set_params(modele__n_jobs=1)
     with open(MODELS_DIR / "montant_model.pkl", "rb") as f:
         modeles["montant"] = pickle.load(f)
     yield
@@ -54,6 +57,15 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request: Request, exc: RequestValidationError) -> JSONResponse:
+    erreurs = [
+        {"loc": list(e["loc"]), "msg": e["msg"], "type": e["type"]}
+        for e in exc.errors()
+    ]
+    return JSONResponse(status_code=422, content={"detail": erreurs})
 
 
 def _predire_frequence(contrat: dict) -> float:
