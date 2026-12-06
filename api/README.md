@@ -1,11 +1,4 @@
-# Industrialisation du modèle de pricing — guide complet
-
-Ce document explique **ce qu'est l'industrialisation**, **pourquoi chaque étape est nécessaire**, et **où en est le projet**, pour que n'importe qui dans l'équipe puisse reprendre le travail sans contexte préalable.
-
-Référence : `TD 2 – Industrialisation IA` (voir `data/td_data_science.pdf` pour le premier TD de modélisation ; le TD d'industrialisation définit le contrat d'API suivi ici).
-
----
-
+# Industrialisation du modèle de pricing
 ## 1. Pourquoi industrialiser ?
 
 Un notebook Jupyter sert à **prouver qu'un modèle fonctionne** : on a toutes les données en mémoire, on lance les cellules dans l'ordre, on regarde les résultats à l'œil. Une entreprise ne peut pas exploiter ça directement — il faut transformer ce travail de recherche en **service appelable automatiquement, par n'importe quel programme, de façon fiable et répétable.**
