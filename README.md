@@ -5,7 +5,7 @@
 
 This document describes how the two models from the Data Science practical (claim frequency and claim amount) were turned into a tested, containerised and deployed **pricing API**, following the steps of practical 2, "AI Industrialisation".
 
-**Live de l'application**: https://prime-ui.onrender.com/
+**Lien de l'application**: https://prime-ui.onrender.com/
 
 Lien de la documentation API : https://car-insurance-pricing-project.onrender.com/docs
 
