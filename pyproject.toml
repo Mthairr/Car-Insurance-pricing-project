@@ -15,5 +15,29 @@ dependencies = [
 dev = [
     "httpx==0.28.1",
     "pytest==9.2.0",
+    "pytest-cov>=7.0.0",
+    "requests==2.34.2",
     "ruff>=0.17.6",
+    "streamlit==1.67.0",
 ]
+
+[tool.uv]
+# xgboost pulls nvidia-nccl-cu13 on Linux 
+# Inference runs on CPU, so this impossible marker keeps it out of uv.lock and the Docker image.
+override-dependencies = ["nvidia-nccl-cu13; sys_platform == 'never'"]
+
+[tool.ruff.lint]
+# ASYNC230: blocking file opening inside an async function.
+# Ignored on purpose: api/main.py loads the models once at startup (lifespan),
+# before the API serves any concurrent request.
+ignore = ["ASYNC230"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["api", "inference_test", "ui"]
+
+[tool.coverage.report]
+show_missing = true
+exclude_also = ["if __name__ == .__main__.:"]

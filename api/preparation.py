@@ -1,8 +1,8 @@
-# preparation.py
-from sklearn.pipeline import Pipeline
+"""Preprocessing embedded in proba_model.pkl: the pickle imports this module as "preparation"."""
 from sklearn.compose import ColumnTransformer
-from sklearn.preprocessing import OneHotEncoder, FunctionTransformer
 from sklearn.impute import SimpleImputer
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import FunctionTransformer, OneHotEncoder
 
 
 def manquants_structurels(X):

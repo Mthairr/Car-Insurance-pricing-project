@@ -44,7 +44,7 @@ class Contrat(BaseModel):
 
     model_config = ConfigDict(
         strict=True,
-        allow_unf_nan=False,
+        allow_inf_nan=False,
         json_schema_extra={
             "examples": [
                 {
