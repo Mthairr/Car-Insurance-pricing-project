@@ -1,12 +1,5 @@
 """Unit tests for feature preparation (api/features.py)."""
-import sys
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT / "api") not in sys.path:
-    sys.path.insert(0, str(ROOT / "api"))
-
-from features import COLONNES_FREQUENCE, preparer_frequence, preparer_montant
+from api.features import COLONNES_FREQUENCE, preparer_frequence, preparer_montant
 
 CONTRAT_BASE = {
     "bonus": 0.5, "type_contrat": "Maxi", "conducteur2": "No",

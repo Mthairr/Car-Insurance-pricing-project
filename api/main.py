@@ -19,11 +19,10 @@ BASE_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BASE_DIR.parent
 MODELS_DIR = PROJECT_ROOT / "models"
 
-# inference_test/ must be on sys.path: proba_model.pkl references the "preparation" module 
-#(containing `manquants_structurels` and `construire_preprocesseur`) located within it.
-for chemin in (PROJECT_ROOT / "inference_test", BASE_DIR):
-    if str(chemin) not in sys.path:
-        sys.path.insert(0, str(chemin))
+# api/ must be on sys.path: proba_model.pkl references the top-level "preparation" module
+# (containing `manquants_structurels` and `construire_preprocesseur`), stored in api/preparation.py.
+if str(BASE_DIR) not in sys.path:
+    sys.path.insert(0, str(BASE_DIR))
 
 from features import preparer_frequence, preparer_montant
 from schemas import (

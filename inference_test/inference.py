@@ -13,11 +13,11 @@ import pandas as pd
 # Resolving file compatibility issues, regardless of the launch file used
 BASE_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BASE_DIR.parent
+API_DIR = PROJECT_ROOT / "api"
 
-# Required to reload the pipeline containing build_preprocessor
-if str(BASE_DIR) not in sys.path:
-    sys.path.insert(0, str(BASE_DIR))
-
+# Required to reload the pipeline containing construire_preprocesseur (api/preparation.py)
+if str(API_DIR) not in sys.path:
+    sys.path.insert(0, str(API_DIR))
 from preparation import construire_preprocesseur  # noqa: F401
 
 MODELE_PATH = PROJECT_ROOT / "models" / "proba_model.pkl"
